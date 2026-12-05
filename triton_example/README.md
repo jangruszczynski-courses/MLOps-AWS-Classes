@@ -3,7 +3,7 @@
 MobileNetV2 (ImageNet, 14 MB ONNX) served on CPU by NVIDIA Triton, shipped as a Docker image through Amazon ECR.
 
 ```
-triton/
+triton_example/
 ├── model_repository/mobilenetv2/   # Triton's expected layout:
 │   ├── config.pbtxt                #   inputs/outputs, batching, CPU instance
 │   ├── labels.txt                  #   1000 ImageNet class names
@@ -23,7 +23,7 @@ triton/
 ## 1. Build and test locally
 
 ```bash
-cd triton
+cd triton_example
 docker build --platform linux/amd64 -t triton-mobilenet .
 docker run --rm -p 8067:8067 -p 8002:8002 triton-mobilenet
 ```
