@@ -1,0 +1,7 @@
+﻿.venv/
+__pycache__/
+.idea/
+keys/
+
+# Personal versions with real AWS account ID, region, IPs, resource names
+*_private.*

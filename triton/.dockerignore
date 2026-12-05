@@ -1,0 +1,3 @@
+# Only the model repository goes into the image
+*
+!model_repository

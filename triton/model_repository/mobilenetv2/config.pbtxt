@@ -1,0 +1,26 @@
+# Triton model configuration for MobileNetV2 (ImageNet, 1000 classes).
+# Docs: https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/user_guide/model_configuration.html
+name: "mobilenetv2"
+backend: "onnxruntime"
+max_batch_size: 8                  # the ONNX model has a dynamic batch dimension
+
+input [
+  {
+    name: "input"                  # must match the input name inside model.onnx
+    data_type: TYPE_FP32
+    dims: [ 3, 224, 224 ]          # CHW, batch dim not listed
+  }
+]
+
+output [
+  {
+    name: "output"
+    data_type: TYPE_FP32
+    dims: [ 1000 ]                 # raw logits, one per ImageNet class
+    label_filename: "labels.txt"   # lets clients ask Triton for top-k labels
+  }
+]
+
+instance_group [ { count: 1, kind: KIND_CPU } ]   # no GPU on a t3.large
+
+dynamic_batching { max_queue_delay_microseconds: 2000 }   # merge concurrent requests into one batch
